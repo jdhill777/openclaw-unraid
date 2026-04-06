@@ -180,6 +180,7 @@ This table documents all settings available in the Unraid template:
 | Discord Bot Token | Variable | ❌ Optional | — | Discord bot integration. Can also configure via Control UI |
 | Telegram Bot Token | Variable | ❌ Optional | — | Telegram bot from [@BotFather](https://t.me/BotFather). Can also configure via Control UI |
 | **Advanced** |
+| Apt Packages | Variable | ❌ Optional | — | Space-separated Debian packages to install at container startup. Useful for apt-only tools like `chromium`. |
 | Gateway Port | Variable | ❌ Optional | `18789` | Override if port 18789 is in use |
 | PATH | Variable | ❌ Optional | (auto-set) | System PATH including Homebrew. Do not modify unless you know what you're doing. |
 | Web Search API Key | Variable | ❌ Optional | — | Brave Search API for web search (2000 free/month at [brave.com/search/api](https://brave.com/search/api)) |
@@ -199,6 +200,7 @@ OpenClaw includes a [Skills system](https://docs.openclaw.ai/skills) that extend
 
 **How it works:**
 - Homebrew is **optional** — only install if you need skills that require brew/go/npm tools
+- If you need Linux-only packages that are not available via Homebrew, set `APT_PACKAGES` to a space-separated list and the template will install them at startup
 - To install, open the container console and run:
   ```bash
   NONINTERACTIVE=1 /bin/bash -c "$(curl -fsSL https://raw.githubusercontent.com/Homebrew/install/HEAD/install.sh)"

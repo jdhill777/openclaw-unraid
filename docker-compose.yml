@@ -22,6 +22,8 @@ services:
     environment:
       - TZ=${TZ:-America/Chicago}
       - OPENCLAW_GATEWAY_TOKEN=${OPENCLAW_GATEWAY_TOKEN:?Gateway token required}
+      # Optional: space-separated apt packages installed at container startup
+      - APT_PACKAGES=${APT_PACKAGES:-}
       # LLM API Keys - set at least one
       - ANTHROPIC_API_KEY=${ANTHROPIC_API_KEY:-}
       - OPENAI_API_KEY=${OPENAI_API_KEY:-}
@@ -38,6 +40,7 @@ services:
     command: >
       sh -c "mkdir -p /root/.openclaw /home/linuxbrew;
       [ -s /root/.openclaw/openclaw.json ] || echo '{\"gateway\":{\"mode\":\"local\",\"bind\":\"lan\",\"controlUi\":{\"allowInsecureAuth\":true},\"auth\":{\"mode\":\"token\"}}}' > /root/.openclaw/openclaw.json;
+      if [ -n \"$$APT_PACKAGES\" ]; then echo Installing apt packages... && apt-get update && DEBIAN_FRONTEND=noninteractive apt-get install -y --no-install-recommends $$APT_PACKAGES && rm -rf /var/lib/apt/lists/*; fi;
       [ -x /home/linuxbrew/.linuxbrew/bin/brew ] || { echo Installing Homebrew... && NONINTERACTIVE=1 curl -fsSL https://raw.githubusercontent.com/Homebrew/install/HEAD/install.sh | bash; };
       exec node dist/index.js gateway --bind lan"
     
